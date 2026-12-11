@@ -14,6 +14,19 @@ FROM alpine:latest
 
 COPY --from=builder /server /server
 
+RUN addgroup -g 10001 -S appgroup && \
+    adduser -u 10001 -S appuser -G appgroup && \
+    chown 10001:10001 /server
+
+# Remove apk and user-management tools, while keeping /bin/sh for exec sessions
+RUN chmod 0000 /tmp && rm -rf /sbin/apk /etc/apk /lib/apk /usr/share/apk /var/cache/apk \
+    /usr/sbin/adduser /usr/sbin/addgroup /usr/sbin/deluser /usr/sbin/delgroup
+
+ENV HOME=/home/appuser \
+    USER=appuser
+
+USER 10001:10001
+
 EXPOSE 8080
 
 ENTRYPOINT ["/server"]
