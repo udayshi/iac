@@ -16,6 +16,6 @@ func main() {
 	http.HandleFunc("/", handler)
 
 	// Start the server on port 80
-	fmt.Println("Server listening on port 80...")
-	http.ListenAndServe(":80", nil)
+	fmt.Println("Server listening on port 8080...")
+	http.ListenAndServe(":8080", nil)
 }
