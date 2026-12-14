@@ -1,0 +1,8 @@
+services:
+  web:
+    image: alpine:go
+    build:
+      context: .
+      dockerfile: Dockerfile.go
+    ports:
+      - "8080:8080"

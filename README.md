@@ -15,7 +15,8 @@ This project contains practical Infrastructure as Code (IaC) examples and comman
 ├── k8s/        # Kubernetes command guide
 ├── tf/         # Terraform AWS/LocalStack examples and command guide
 ├── main.go     # Small Go web server
-├── Dockerfile  # Container image definition for the web server
+├── Dockerfile.go       # Container image definition for the Go web server
+├── docker-compose.yml  # Local web server configuration
 └── .github/    # GitHub Actions workflow
 ```
 
@@ -38,7 +39,15 @@ Add the same `source` commands to your shell configuration file, such as `~/.zsh
 
 ## Small Web Server and GitHub Actions
 
-[`main.go`](main.go) implements a small Go HTTP web server that responds on port `80` with the container hostname. [`Dockerfile`](Dockerfile) builds a lightweight container image for that server.
+[`main.go`](main.go) implements a small Go HTTP web server that responds on port `8080` with the container hostname. [`Dockerfile.go`](Dockerfile.go) builds a lightweight container image for that server.
+
+With Docker and Docker Compose installed, build and start the server from the project root:
+
+```bash
+docker compose up --build
+```
+
+Visit `http://localhost:8080`. Stop the server with `Ctrl+C`, or run `docker compose down` from another terminal. Go package tests currently require renaming `Dockerfile.go`, because Go treats it as a Go source file.
 
 The [Docker publish workflow](.github/workflows/docker-publish.yml) runs when changes are pushed to `main` or when started manually. It:
 
