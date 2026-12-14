@@ -21,7 +21,7 @@ ENV HOME=/home/appuser \
     UV_CACHE_DIR=/app/.cache
 
 USER 10001:10001
-EXPOSE 8000
+EXPOSE 3000
 
 ENTRYPOINT ["uv", "run", "--no-sync", "python", "main.py"]
 

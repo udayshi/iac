@@ -10,4 +10,10 @@ services:
     build:
       context: ./src/uv-py
     ports:
-      - "8000:8000"
+      - "3000:3000"
+  web-ts:
+    image: alpine:ts-express
+    build:
+      context: ./src/ts-express
+    ports:
+      - "3000:3000"

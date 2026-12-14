@@ -4,7 +4,7 @@ from fastapi import FastAPI,Response
 import uvicorn
 
 HOST = "0.0.0.0"
-PORT = 8000
+PORT = 3000
 
 
 def get_host_ip() -> str:

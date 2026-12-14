@@ -11,13 +11,13 @@ uv sync --locked
 uv run python main.py
 ```
 
-The application listens on port 8000. Visit http://localhost:8000/.
+The application listens on port 3000. Visit http://localhost:3000/.
 
 ## Docker
 
 ```sh
 docker build -t uv-py .
-docker run --rm -p 8000:8000 uv-py
+docker run --rm -p 3000:3000 uv-py
 ```
 
 ## Tests
