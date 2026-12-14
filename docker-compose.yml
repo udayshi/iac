@@ -1,8 +1,15 @@
 services:
-  web:
+  web-go:
     image: alpine:go
     build:
       context: .
-      dockerfile: Dockerfile.go
+      dockerfile: src/go-lang/Dockerfile
     ports:
       - "8080:8080"
+  web-py:
+    image: alpine:uv-py
+    build:
+      context: .
+      dockerfile: src/uv-py/Dockerfile
+    ports:
+      - "8000:8000"
