@@ -22,8 +22,8 @@ docker run --rm -p 8000:8000 uv-py
 
 ## Tests
 
-There is no automated test suite yet. To smoke-test a running application, run:
+Run the automated tests from this directory:
 
 ```sh
-curl http://localhost:8000/
+uv run pytest -v
 ```
