@@ -29,7 +29,7 @@ func TestHandler(t *testing.T) {
 			req := httptest.NewRequest(tt.method, tt.path, nil)
 			recorder := httptest.NewRecorder()
 			handler(recorder, req)
-			//t.Error("Failed")
+			t.Error("Failed")
 
 			if recorder.Code != http.StatusOK {
 				t.Errorf("status = %d, want %d", recorder.Code, http.StatusOK)
